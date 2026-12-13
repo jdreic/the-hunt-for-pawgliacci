@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Treat" format=3 uid="uid://c5kc22sh4ntnu"]
+
+[ext_resource type="Script" uid="uid://50o8q23f2opj" path="res://treats/treat.gd" id="1_mnk3m"]
+[ext_resource type="Texture2D" uid="uid://bkefxmibeymg3" path="res://treats/sprites/cheese.png" id="2_lkjqh"]
+
+[resource]
+script = ExtResource("1_mnk3m")
+name = "Cheese"
+description = "A wedge of delicious cheddar cheese"
+texture = ExtResource("2_lkjqh")
+metadata/_custom_type_script = "uid://50o8q23f2opj"

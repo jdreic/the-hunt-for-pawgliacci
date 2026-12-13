@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://cgbj5p3mwjddn"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_5uve4"]
+[ext_resource type="Texture2D" uid="uid://chobl1ttjdctj" path="res://cats/sprites/Characters-Character06-Idle_00.png" id="2_mlk33"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se8mw"]
+atlas = ExtResource("2_mlk33")
+region = Rect2(295.39484, 184.4769, 214.35895, 263.66147)
+
+[resource]
+script = ExtResource("1_5uve4")
+is_king = true
+name = "Pawgliacci"
+texture = SubResource("AtlasTexture_se8mw")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

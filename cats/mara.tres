@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://d3hv3tank27j2"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_0jjlg"]
+[ext_resource type="Texture2D" uid="uid://bshlmgldvgdse" path="res://cats/sprites/Characters-Character04-Idle_00.png" id="2_ukhgw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbs4w"]
+atlas = ExtResource("2_ukhgw")
+region = Rect2(295.39484, 225.20511, 207.92816, 220.7897)
+
+[resource]
+script = ExtResource("1_0jjlg")
+name = "Mara"
+texture = SubResource("AtlasTexture_jbs4w")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://b5cwt0hj6lf53"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_wv3bx"]
+[ext_resource type="Texture2D" uid="uid://c2l2yoifoljy0" path="res://cats/sprites/Characters-Character02-Idle_00.png" id="2_viuwk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e73wt"]
+atlas = ExtResource("2_viuwk")
+region = Rect2(295.39484, 197.33844, 214.35895, 250.79993)
+
+[resource]
+script = ExtResource("1_wv3bx")
+name = "Collette"
+texture = SubResource("AtlasTexture_e73wt")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

@@ -1,0 +1,365 @@
+[gd_scene format=3 uid="uid://c3np3inl2ntrh"]
+
+[ext_resource type="Script" uid="uid://bg0jm20gektw" path="res://locations/location.gd" id="1_7ooid"]
+[ext_resource type="PackedScene" uid="uid://devlb4ywetnnt" path="res://cats/trapped_cat.tscn" id="2_5g70y"]
+[ext_resource type="PackedScene" uid="uid://devy0u4u0l8ki" path="res://preferences/preference_display.tscn" id="2_lc83t"]
+[ext_resource type="Texture2D" uid="uid://bkefxmibeymg3" path="res://treats/sprites/cheese.png" id="3_5g70y"]
+[ext_resource type="PackedScene" uid="uid://cppym7xcsx0ns" path="res://traps/treat_trap.tscn" id="4_lxxtq"]
+[ext_resource type="Script" uid="uid://37ichx8cb1ei" path="res://treats/treat_button.gd" id="4_rri62"]
+[ext_resource type="Resource" uid="uid://c5kc22sh4ntnu" path="res://treats/resources/cheese.tres" id="5_ustoh"]
+[ext_resource type="Resource" uid="uid://dry205300d6kj" path="res://treats/resources/barbecue.tres" id="6_ofl8m"]
+[ext_resource type="Texture2D" uid="uid://dwjvocae65hj6" path="res://treats/sprites/barbecue.png" id="6_r4i86"]
+[ext_resource type="Texture2D" uid="uid://bfobn1ebkpy0r" path="res://treats/sprites/cheesecake.png" id="7_4266r"]
+[ext_resource type="Texture2D" uid="uid://io7ns8ypvy5q" path="res://treats/sprites/chicken.png" id="8_dgx73"]
+[ext_resource type="Resource" uid="uid://bduvbrruntuej" path="res://treats/resources/cheesecake.tres" id="9_gh7d6"]
+[ext_resource type="Texture2D" uid="uid://oqxe0y6aim8y" path="res://treats/sprites/cream.png" id="9_ibvbh"]
+[ext_resource type="Texture2D" uid="uid://4r4pxy2syee7" path="res://treats/sprites/milk.png" id="10_b4luu"]
+[ext_resource type="Resource" uid="uid://dkifavnkshfh7" path="res://treats/resources/chicken.tres" id="11_lxxtq"]
+[ext_resource type="Texture2D" uid="uid://mpgtalm6gwqy" path="res://treats/sprites/pie.png" id="11_ofl8m"]
+[ext_resource type="Texture2D" uid="uid://b6i8v1361sl4i" path="res://treats/sprites/potato.png" id="12_gh7d6"]
+[ext_resource type="Resource" uid="uid://dq0b6em7tc68j" path="res://treats/resources/cream.tres" id="13_lc83t"]
+[ext_resource type="Texture2D" uid="uid://bwfcxlprdtgjk" path="res://treats/sprites/sausage.png" id="13_lxxtq"]
+[ext_resource type="Resource" uid="uid://c2e2s3rmb12gu" path="res://treats/resources/croissant.tres" id="15_5768l"]
+[ext_resource type="Texture2D" uid="uid://4ltr2rns6w7s" path="res://treats/sprites/bagel.png" id="15_gh7d6"]
+[ext_resource type="Resource" uid="uid://ldbm7ovp1twm" path="res://treats/resources/milk.tres" id="17_pighl"]
+[ext_resource type="Resource" uid="uid://cykmkefvb6pim" path="res://treats/resources/pie.tres" id="19_h3n2o"]
+[ext_resource type="Resource" uid="uid://dj8phwj7nuppx" path="res://treats/resources/potato.tres" id="21_vt7ws"]
+[ext_resource type="Resource" uid="uid://cki0o3075y5qe" path="res://treats/resources/sausage.tres" id="23_4yqia"]
+
+[node name="Location" type="Control" unique_id=868154622 node_paths=PackedStringArray("background", "trapped_cat", "treat_trap", "cat_approach_timer", "location_prefs_display", "treat_prefs_display", "treat_pref_displays", "treat_buttons", "treat_selector")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ooid")
+background = NodePath("Background")
+trapped_cat = NodePath("TrappedCat")
+treat_trap = NodePath("TreatTrap")
+cat_approach_timer = NodePath("CatApproachTimer")
+location_prefs_display = NodePath("LocationPrefsDisplay")
+treat_prefs_display = NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay")
+treat_pref_displays = [NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay2"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay3"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay4"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay5"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay6"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay7"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay8"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay9"), NodePath("TreatPrefsDisplayAnchor/TreatPrefsDisplay10")]
+treat_buttons = [NodePath("MarginContainer/TreatSelector/PanelContainer/TreatButton1"), NodePath("MarginContainer/TreatSelector/PanelContainer3/TreatButton2"), NodePath("MarginContainer/TreatSelector/PanelContainer2/TreatButton3"), NodePath("MarginContainer/TreatSelector/PanelContainer4/TreatButton4"), NodePath("MarginContainer/TreatSelector/PanelContainer5/TreatButton5"), NodePath("MarginContainer/TreatSelector/PanelContainer6/TreatButton6"), NodePath("MarginContainer/TreatSelector/PanelContainer7/TreatButton7"), NodePath("MarginContainer/TreatSelector/PanelContainer8/TreatButton8"), NodePath("MarginContainer/TreatSelector/PanelContainer9/TreatButton9"), NodePath("MarginContainer/TreatSelector/PanelContainer10/TreatButton10")]
+treat_selector = NodePath("MarginContainer/TreatSelector")
+metadata/_custom_type_script = "uid://bg0jm20gektw"
+
+[node name="CatApproachTimer" type="Timer" parent="." unique_id=1685130123]
+
+[node name="TreatPrefsDisplayAnchor" type="Control" parent="." unique_id=1501969357]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -466.0
+offset_bottom = 303.0
+grow_horizontal = 0
+
+[node name="TreatPrefsDisplay" parent="TreatPrefsDisplayAnchor" unique_id=111366874 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay2" parent="TreatPrefsDisplayAnchor" unique_id=370055268 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay3" parent="TreatPrefsDisplayAnchor" unique_id=1517895570 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay4" parent="TreatPrefsDisplayAnchor" unique_id=1046924551 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay5" parent="TreatPrefsDisplayAnchor" unique_id=1535697316 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay6" parent="TreatPrefsDisplayAnchor" unique_id=1067484631 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay7" parent="TreatPrefsDisplayAnchor" unique_id=1805279275 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay8" parent="TreatPrefsDisplayAnchor" unique_id=1896565355 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay9" parent="TreatPrefsDisplayAnchor" unique_id=392390699 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="TreatPrefsDisplay10" parent="TreatPrefsDisplayAnchor" unique_id=2112443495 groups=["Treat Prefs Display"] instance=ExtResource("2_lc83t")]
+visible = false
+layout_mode = 1
+
+[node name="LocationPrefsDisplay" parent="." unique_id=2077076030 instance=ExtResource("2_lc83t")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 466.0
+offset_bottom = 303.0
+grow_horizontal = 1
+grow_vertical = 1
+title = "Location"
+
+[node name="TokenDisplayAnchor" type="VBoxContainer" parent="." unique_id=1427171052]
+visible = false
+layout_mode = 0
+offset_right = 73.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TokenDisplayAnchor" unique_id=623980543]
+layout_mode = 2
+text = "Tokens: 0"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="TokenDisplayAnchor" unique_id=1392633681]
+layout_mode = 2
+text = "Spend Tokens"
+
+[node name="GoLeftAnchor" type="Control" parent="." unique_id=1012992828]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="GoLeftAnchor" unique_id=277357127]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 64.0
+offset_bottom = 15.5
+grow_vertical = 2
+text = "Go Left
+"
+
+[node name="GoRightAnchor" type="Control" parent="." unique_id=533782786]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="GoRightAnchor" unique_id=1074539627]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Go Right"
+
+[node name="TrappedCat" parent="." unique_id=780746961 instance=ExtResource("2_5g70y")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_right = 0.4
+offset_left = -62.0
+offset_top = 100.0
+offset_right = -24.0
+offset_bottom = 100.0
+
+[node name="TreatTrap" parent="." unique_id=1906022274 instance=ExtResource("4_lxxtq")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 18.0
+offset_right = 50.0
+offset_bottom = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=353990961]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 2
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1605842723]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 572.0
+offset_right = 1148.0
+offset_bottom = 644.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="TreatSelector" type="HBoxContainer" parent="MarginContainer" unique_id=1940345398]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=1027828264]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton1" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer" unique_id=1642228559 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("6_r4i86")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("6_ofl8m")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=2101198572]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton3" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer2" unique_id=492450120 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("7_4266r")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("9_gh7d6")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer3" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=1440891782]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton2" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer3" unique_id=1310520181 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("3_5g70y")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("5_ustoh")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer4" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=1227095424]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton4" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer4" unique_id=256733835 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("8_dgx73")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("11_lxxtq")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer5" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=738051672]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton5" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer5" unique_id=875740449 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("9_ibvbh")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("13_lc83t")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer6" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=182710566]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton6" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer6" unique_id=2060389590 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("15_gh7d6")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("15_5768l")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer7" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=339826769]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton7" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer7" unique_id=165507238 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("10_b4luu")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("17_pighl")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer8" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=1727042164]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton8" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer8" unique_id=1715550849 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("11_ofl8m")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("19_h3n2o")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer9" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=320460323]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton9" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer9" unique_id=539370597 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("12_gh7d6")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("21_vt7ws")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[node name="PanelContainer10" type="PanelContainer" parent="MarginContainer/TreatSelector" unique_id=659329731]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TreatButton10" type="TextureButton" parent="MarginContainer/TreatSelector/PanelContainer10" unique_id=136288540 groups=["Treat Buttons"]]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("13_lxxtq")
+stretch_mode = 5
+script = ExtResource("4_rri62")
+treat = ExtResource("23_4yqia")
+metadata/_custom_type_script = "uid://37ichx8cb1ei"
+
+[connection signal="timeout" from="CatApproachTimer" to="." method="_on_cat_approach_timer_timeout"]
+[connection signal="pressed" from="GoLeftAnchor/Button" to="." method="_on_go_left_button_pressed"]
+[connection signal="pressed" from="GoRightAnchor/Button" to="." method="_on_go_right_button_pressed"]
+[connection signal="cat_petted" from="TrappedCat" to="." method="_on_trapped_cat_cat_petted"]
+[connection signal="trap_set" from="TreatTrap" to="." method="_on_treat_trap_set"]

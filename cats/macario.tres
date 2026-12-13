@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://rk7t6qs4tu27"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_u81ud"]
+[ext_resource type="Texture2D" uid="uid://lfgj87v6wokl" path="res://cats/sprites/Characters-Character03-Idle_00.png" id="2_m2omd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdwsf"]
+atlas = ExtResource("2_m2omd")
+region = Rect2(295.39484, 188.7641, 212.2154, 259.37427)
+
+[resource]
+script = ExtResource("1_u81ud")
+name = "Macario"
+texture = SubResource("AtlasTexture_wdwsf")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

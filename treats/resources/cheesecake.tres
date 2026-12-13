@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Treat" format=3 uid="uid://bduvbrruntuej"]
+
+[ext_resource type="Script" uid="uid://50o8q23f2opj" path="res://treats/treat.gd" id="1_a8qt3"]
+[ext_resource type="Texture2D" uid="uid://bfobn1ebkpy0r" path="res://treats/sprites/cheesecake.png" id="2_ocwlr"]
+
+[resource]
+script = ExtResource("1_a8qt3")
+name = "Cheesecake"
+texture = ExtResource("2_ocwlr")
+metadata/_custom_type_script = "uid://50o8q23f2opj"

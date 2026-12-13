@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://c5o14rasc5p1w"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_u7i85"]
+[ext_resource type="Texture2D" uid="uid://cojcbvoh30xlx" path="res://cats/sprites/Characters-Character09-Idle_00.png" id="2_qj08k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hw4cd"]
+atlas = ExtResource("2_qj08k")
+region = Rect2(297.53845, 223.06152, 207.9281, 220.78967)
+
+[resource]
+script = ExtResource("1_u7i85")
+name = "Tony"
+texture = SubResource("AtlasTexture_hw4cd")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

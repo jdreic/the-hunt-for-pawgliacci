@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://ckasdmjjdbxap"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_ogtlr"]
+[ext_resource type="Texture2D" uid="uid://blts7pdn5bjb" path="res://cats/sprites/Characters-Character10-Idle_00.png" id="2_kvb53"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4puba"]
+atlas = ExtResource("2_kvb53")
+region = Rect2(297.53845, 227.3487, 207.9281, 220.78967)
+
+[resource]
+script = ExtResource("1_ogtlr")
+name = "Twinkle"
+texture = SubResource("AtlasTexture_4puba")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

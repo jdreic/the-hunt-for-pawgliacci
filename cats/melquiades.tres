@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://nrtjcyq3pn5f"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_rxo7r"]
+[ext_resource type="Texture2D" uid="uid://buosj1cryotgb" path="res://cats/sprites/Characters-Character05-Idle_00.png" id="2_w8n0g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvbpu"]
+atlas = ExtResource("2_w8n0g")
+region = Rect2(297.53845, 227.3487, 210.07178, 218.64612)
+
+[resource]
+script = ExtResource("1_rxo7r")
+name = "Melquiades"
+texture = SubResource("AtlasTexture_yvbpu")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

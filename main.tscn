@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://c2gpxgk6gvyed"]
+
+[ext_resource type="Script" uid="uid://bv0jd5rbwyrac" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c3np3inl2ntrh" path="res://locations/location.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://7r5ru3ug5ppk" path="res://locations/backgrounds/forest.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://degfapfsgvp40" path="res://locations/backgrounds/mountain.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c651ndtyyq3kj" path="res://locations/backgrounds/pastoral.png" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bu8kgdjy53ecx" path="res://locations/backgrounds/cliffs.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b46alyf5d6ru5" path="res://locations/backgrounds/castle.png" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://dpdwer7wnqebd" path="res://locations/backgrounds/ruins.png" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bwbap7r8gif84" path="res://locations/backgrounds/courtyard.png" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://u4qywds46vwg" path="res://locations/backgrounds/viaduct.png" id="9_dg77c"]
+[ext_resource type="Texture2D" uid="uid://c55fwxijqrpxu" path="res://locations/backgrounds/bridge.png" id="10_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://dg1ayospx38ks" path="res://locations/backgrounds/saloon.png" id="11_w48qg"]
+[ext_resource type="PackedScene" uid="uid://dq2kym37g0uoq" path="res://locations/location_selector.tscn" id="13_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://dhbb53da1apn2" path="res://ui/cat_talker.tscn" id="14_w48qg"]
+
+[sub_resource type="Animation" id="Animation_w48qg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StoryDisplay/MarginContainer/Control/RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vivmo"]
+resource_name = "story"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StoryDisplay/MarginContainer/Control/RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StoryDisplay/MarginContainer/Control/StartButton")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(20),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2cqfq"]
+_data = {
+&"RESET": SubResource("Animation_w48qg"),
+&"story": SubResource("Animation_vivmo")
+}
+
+[node name="Main" type="Control" unique_id=1802159527 node_paths=PackedStringArray("active_location", "cat_talker", "animation_player", "story_display", "location_selector_anchor")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xm2m")
+active_location = NodePath("RiversidePark")
+cat_talker = NodePath("CatTalker")
+animation_player = NodePath("AnimationPlayer")
+story_display = NodePath("StoryDisplay")
+location_selector_anchor = NodePath("LocationSelectorAnchor")
+metadata/_custom_type_script = "uid://bv0jd5rbwyrac"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=505495965]
+libraries/ = SubResource("AnimationLibrary_2cqfq")
+
+[node name="CatTalker" parent="." unique_id=603719702 instance=ExtResource("14_w48qg")]
+visible = false
+layout_mode = 1
+anchor_left = 0.57900006
+anchor_bottom = 0.86700004
+offset_left = -0.008056641
+offset_top = -15.5
+offset_bottom = 0.18395996
+
+[node name="RiversidePark" parent="." unique_id=868154622 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+layout_mode = 1
+location_name = "Riverside Park"
+background_texture = ExtResource("3_h2yge")
+
+[node name="ScenicValley" parent="." unique_id=965612446 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Scenic Valley"
+background_texture = ExtResource("4_1bvp3")
+
+[node name="PastoralParadise" parent="." unique_id=1198615835 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Pastoral Paradise"
+background_texture = ExtResource("5_7mycd")
+
+[node name="CastleTown" parent="." unique_id=2104611190 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Castle Town"
+background_texture = ExtResource("6_272bh")
+
+[node name="AncientRuins" parent="." unique_id=1143836140 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Ancient Ruins"
+background_texture = ExtResource("7_5vw27")
+
+[node name="PalaceCourtyard" parent="." unique_id=571098946 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Palace Courtyard"
+background_texture = ExtResource("8_kek77")
+
+[node name="YeOldeViaduct" parent="." unique_id=1763814571 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Ye Olde Viaduct"
+background_texture = ExtResource("9_dg77c")
+
+[node name="BridgeOfDeath" parent="." unique_id=598237904 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Bridge of Death"
+background_texture = ExtResource("10_ycdy4")
+
+[node name="DrySaloon" parent="." unique_id=658251334 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Abandoned Saloon"
+background_texture = ExtResource("11_w48qg")
+
+[node name="SeasideCliffs" parent="." unique_id=1351974345 groups=["Locations"] instance=ExtResource("1_ig7tw")]
+visible = false
+layout_mode = 1
+location_name = "Seaside Cliffs"
+background_texture = ExtResource("5_lquwl")
+
+[node name="LocationSelectorAnchor" type="Control" parent="." unique_id=672201450]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_right = 111.0
+offset_bottom = -353.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="LocationSelectorAnchor" unique_id=1304263410]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LocationSelectorAnchor/PanelContainer" unique_id=941046539]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="LocationSelectorAnchor/PanelContainer/MarginContainer" unique_id=2047261072]
+layout_mode = 2
+columns = 2
+
+[node name="LocationSelector" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=1026125872 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../RiversidePark")
+
+[node name="LocationSelector2" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=1751398241 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../ScenicValley")
+
+[node name="LocationSelector3" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=1158835380 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../PastoralParadise")
+
+[node name="LocationSelector4" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=2083747246 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../CastleTown")
+
+[node name="LocationSelector5" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=1297143029 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../AncientRuins")
+
+[node name="LocationSelector6" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=2010807108 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../PalaceCourtyard")
+
+[node name="LocationSelector7" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=686474454 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../YeOldeViaduct")
+
+[node name="LocationSelector8" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=51711090 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../BridgeOfDeath")
+
+[node name="LocationSelector9" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=1246629015 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../DrySaloon")
+
+[node name="LocationSelector10" parent="LocationSelectorAnchor/PanelContainer/MarginContainer/GridContainer" unique_id=342591509 node_paths=PackedStringArray("location") groups=["Location Selectors"] instance=ExtResource("13_ycdy4")]
+layout_mode = 2
+location = NodePath("../../../../../SeasideCliffs")
+
+[node name="StoryDisplay" type="PanelContainer" parent="." unique_id=1488577798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="StoryDisplay" unique_id=2089121729]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Control" type="Control" parent="StoryDisplay/MarginContainer" unique_id=1257915993]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StoryDisplay/MarginContainer/Control" unique_id=908941130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Doctor: So, I understand you're depressed. You have many problems. Well, you're in luck.
+
+In this town, there lives the king of the cats, Pawgliacci. If you find him, and you pet him, all your problems will be solved. You will be happy.
+
+To find Pawgliacci, though, is no easy feat. You must lay out his favorite treat in his favorite place, and only then will he appear, and you can trap him and pet him.
+
+Nine other cats live here, too, with their own preferred treats and places. If you catch them and pet them, you may learn something about them to help you trap them again. If you catch a cat enough times, it may even tell you something about Pawgliacci.
+
+Remember: each cat, including Pawgliacci, has their own unique preferences for every place and every treat, and only one favorite of each.
+
+Good luck. May Pawgliacci bless you."
+fit_content = true
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="StartButton" type="Button" parent="StoryDisplay/MarginContainer/Control" unique_id=903599823]
+visible = false
+z_index = 5
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = -39.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 32
+text = "START"
+
+[connection signal="pressed" from="StoryDisplay/MarginContainer/Control/StartButton" to="." method="_on_start_button_pressed"]

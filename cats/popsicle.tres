@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://cl35o4usm5j6r"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_n2siq"]
+[ext_resource type="Texture2D" uid="uid://bytvq32t8bejx" path="res://cats/sprites/Characters-Character08-Idle_00.png" id="2_nhqvc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rf1gs"]
+atlas = ExtResource("2_nhqvc")
+region = Rect2(295.39484, 225.20511, 210.07172, 222.93326)
+
+[resource]
+script = ExtResource("1_n2siq")
+name = "Popsicle"
+texture = SubResource("AtlasTexture_rf1gs")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

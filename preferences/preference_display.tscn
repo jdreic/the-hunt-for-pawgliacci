@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://devy0u4u0l8ki"]
+
+[ext_resource type="Script" uid="uid://df1p60wcutdre" path="res://preferences/preference_display.gd" id="1_lptyn"]
+[ext_resource type="PackedScene" uid="uid://buj5xedfyxx70" path="res://preferences/cat_preference_display.tscn" id="2_500rd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_500rd"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.2509804)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 0.5019608)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="PreferenceDisplay" type="PanelContainer" unique_id=1576124426 node_paths=PackedStringArray("title_label", "container")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_500rd")
+script = ExtResource("1_lptyn")
+title_label = NodePath("OuterContainer/RichTextLabel")
+container = NodePath("OuterContainer/InnerContainer")
+metadata/_custom_type_script = "uid://df1p60wcutdre"
+
+[node name="OuterContainer" type="VBoxContainer" parent="." unique_id=542713109]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="OuterContainer" unique_id=1372946053]
+layout_mode = 2
+fit_content = true
+horizontal_alignment = 1
+
+[node name="InnerContainer" type="VBoxContainer" parent="OuterContainer" unique_id=860599733]
+layout_mode = 2
+
+[node name="CatPreferenceDisplay" parent="OuterContainer/InnerContainer" unique_id=622464526 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay2" parent="OuterContainer/InnerContainer" unique_id=31343091 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay3" parent="OuterContainer/InnerContainer" unique_id=1617090562 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay4" parent="OuterContainer/InnerContainer" unique_id=1627334932 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay5" parent="OuterContainer/InnerContainer" unique_id=1291146252 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay6" parent="OuterContainer/InnerContainer" unique_id=495712482 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay7" parent="OuterContainer/InnerContainer" unique_id=703081314 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay8" parent="OuterContainer/InnerContainer" unique_id=359043506 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay9" parent="OuterContainer/InnerContainer" unique_id=784049005 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2
+
+[node name="CatPreferenceDisplay10" parent="OuterContainer/InnerContainer" unique_id=248782256 instance=ExtResource("2_500rd")]
+visible = false
+layout_mode = 2

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://brj7asxdwfkkh"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_0ld0s"]
+[ext_resource type="Texture2D" uid="uid://cjrdxxi5ldls1" path="res://cats/sprites/Characters-Character01-Idle_00.png" id="2_e73wt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3um18"]
+atlas = ExtResource("2_e73wt")
+region = Rect2(297.21335, 185.21796, 215.80838, 265.7342)
+
+[resource]
+script = ExtResource("1_0ld0s")
+name = "Bumi"
+texture = SubResource("AtlasTexture_3um18")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"

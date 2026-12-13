@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://devlb4ywetnnt"]
+
+[ext_resource type="Script" uid="uid://b0tjkrc23wd6m" path="res://cats/trapped_cat.gd" id="1_hhj8t"]
+[ext_resource type="Resource" uid="uid://cgbj5p3mwjddn" path="res://cats/pawgliacci.tres" id="2_3um18"]
+[ext_resource type="Texture2D" uid="uid://chobl1ttjdctj" path="res://cats/sprites/Characters-Character06-Idle_00.png" id="3_3um18"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se8mw"]
+atlas = ExtResource("3_3um18")
+region = Rect2(295.39484, 184.4769, 214.35895, 263.66147)
+
+[sub_resource type="Animation" id="Animation_3um18"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/Control/TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/Control/TextureRect:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/Control/TextureRect:scale:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_g7wtc"]
+resource_name = "pet"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/Control/TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.23333335, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 0.8), Vector2(1.2, 0.8), Vector2(1, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/Control/TextureRect:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.041666668, 0, 1.2, -0.041666668, 0.016666666, 0.041666668, -0.016666666, 1.2, -0.041666668, 0.016666671, 0.041666668, -0.016666671, 1, -0.041666668, 0.016666671, 0.041666668, -0.016666671, 1, -0.041666668, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.23333335, 0.33333334, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/Control/TextureRect:scale:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.041666668, -0.03333333, 0.8, -0.041666668, 0, 0.041666668, 0, 1, -0.041666668, 0, 0.041666668, 0, 1.2, -0.041666668, 0, 0.041666668, 0, 1, -0.041666668, -0.03333333, 0, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.23333335, 0.33333334, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_lbx7b"]
+resource_name = "pet_pawgliacci"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/Control/TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 0.5), Vector2(0.5, 1.5), Vector2(1.25, 0.75), Vector2(0.75, 1.25), Vector2(1, 1), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3um18"]
+_data = {
+&"RESET": SubResource("Animation_3um18"),
+&"pet": SubResource("Animation_g7wtc"),
+&"pet_pawgliacci": SubResource("Animation_lbx7b")
+}
+
+[node name="TrappedCat" type="Control" unique_id=1240841843 node_paths=PackedStringArray("name_label", "texture_rect", "animation_player", "pet_button")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_right = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hhj8t")
+name_label = NodePath("HBoxContainer/VBoxContainer/Name")
+cat = ExtResource("2_3um18")
+texture_rect = NodePath("HBoxContainer/Control/TextureRect")
+animation_player = NodePath("AnimationPlayer")
+pet_button = NodePath("HBoxContainer/VBoxContainer/PetButton")
+metadata/_custom_type_script = "uid://b0tjkrc23wd6m"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=826182152]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.5
+offset_top = -125.0
+offset_right = 107.5
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=685943458]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Name" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=2041494552]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Pawgliacci"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PetButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1043367957]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Pet!"
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=888174370]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Control" unique_id=135364097]
+z_index = 5
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -103.5
+offset_top = -220.0
+offset_right = 103.5
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 1)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_se8mw")
+stretch_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1038562105]
+libraries/ = SubResource("AnimationLibrary_3um18")
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PetButton" to="." method="_on_pet_button_pressed"]

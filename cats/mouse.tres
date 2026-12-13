@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Cat" format=3 uid="uid://cbqxbandpx4f2"]
+
+[ext_resource type="Script" uid="uid://dotg51qvm8s1f" path="res://cats/cat.gd" id="1_bvgnu"]
+[ext_resource type="Texture2D" uid="uid://cp05g8jw5s1xo" path="res://cats/sprites/Characters-Character07-Idle_00.png" id="2_1vtu2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xycp"]
+atlas = ExtResource("2_1vtu2")
+region = Rect2(293.25128, 227.3487, 210.07172, 220.78967)
+
+[resource]
+script = ExtResource("1_bvgnu")
+name = "Mouse"
+texture = SubResource("AtlasTexture_3xycp")
+metadata/_custom_type_script = "uid://dotg51qvm8s1f"
